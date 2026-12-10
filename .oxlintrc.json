@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": [
+    "react",
+    "oxc"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error"
+  },
+  "overrides": [
+    {
+      "files": [
+        "src/hobby/BrokenCounter.jsx"
+      ],
+      "rules": {
+        "react/immutability": "off"
+      }
+    },
+    {
+      "files": [
+        "src/hobby/AppHobby.jsx",
+        "src/books/Concepts.jsx"
+      ],
+      "rules": {
+        "react/immutability": "off",
+        "react/purity": "off"
+      }
+    }
+  ]
+}
