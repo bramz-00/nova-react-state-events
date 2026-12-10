@@ -31,5 +31,5 @@ npm run dev
 
 Le PowerPoint de la session, sur la page [Releases](https://github.com/bramz-00/nova-react-state-events/releases/tag/v1.0) :
 
-- Français : [Zakaria-Braham-React-State-Events-FR.pptx](https://github.com/bramz-00/nova-react-state-events/releases/download/v1.0/Zakaria-Braham-React-State-Events-FR.pptx)
-- English: [Zakaria-Braham-React-State-Events-EN.pptx](https://github.com/bramz-00/nova-react-state-events/releases/download/v1.0/Zakaria-Braham-React-State-Events-EN.pptx)
+- Français : [Zakaria-Braham-React-State-Events-2026-12-10-FR.pptx](https://github.com/bramz-00/nova-react-state-events/releases/download/v1.0/Zakaria-Braham-React-State-Events-2026-12-10-FR.pptx)
+- English: [Zakaria-Braham-React-State-Events-2026-12-10-EN.pptx](https://github.com/bramz-00/nova-react-state-events/releases/download/v1.0/Zakaria-Braham-React-State-Events-2026-12-10-EN.pptx)
