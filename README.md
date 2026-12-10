@@ -29,4 +29,7 @@ npm run dev
 
 ## La présentation
 
-Le PowerPoint de la session : [Releases](https://github.com/bramz-00/nova-react-state-events/releases/tag/v1.0)
+Le PowerPoint de la session, sur la page [Releases](https://github.com/bramz-00/nova-react-state-events/releases/tag/v1.0) :
+
+- Français : [React-State-Events-Slides.pptx](https://github.com/bramz-00/nova-react-state-events/releases/download/v1.0/React-State-Events-Slides.pptx)
+- English: [React-State-Events-Slides-EN.pptx](https://github.com/bramz-00/nova-react-state-events/releases/download/v1.0/React-State-Events-Slides-EN.pptx)
