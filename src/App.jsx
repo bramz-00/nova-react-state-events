@@ -1,138 +1,59 @@
-import { LikeButton, QuantityPicker, BookList } from "./books/RealLife";
-import {
-  NormalStock,
-  Stock,
-  RenderDemo,
-  BorrowButton,
-  TitleInput,
-  SearchBox,
-  AvailabilityList,
-} from "./books/Concepts";
-import BooksManager from "./books/BooksManager";
-import CodeStepper from "./books/CodeStepper";
-import { SNIPPETS } from "./books/snippets";
-
-function Section({ label, title, idea, children }) {
-  return (
-    <section className="py-8 border-t-2 border-black">
-      <p className="font-mono text-sm">{label}</p>
-      <h2 className="text-2xl font-bold">{title}</h2>
-      <p className="mt-1 mb-4">{idea}</p>
-      <div className="flex flex-col items-start gap-6">{children}</div>
-    </section>
-  );
-}
+const BOOKS = [
+  { id: 1, title: "Le Petit Prince", author: "Antoine de Saint-Exupéry", available: true },
+  { id: 2, title: "L'Étranger", author: "Albert Camus", available: true },
+  { id: 3, title: "Clean Code", author: "Robert C. Martin", available: false },
+];
 
 export default function App() {
   return (
-    <main className="min-h-screen bg-white text-black">
-      <div className="max-w-2xl mx-auto px-6 py-10">
-        <h1 className="text-4xl font-bold">React : State & Events</h1>
-        <p className="mt-2 mb-6 font-mono">NOVA 2.0 · Workshop · Books Management System</p>
-        <nav className="flex gap-3 mb-6">
-          <a href="#workshop" className="border-2 border-black px-4 py-2 font-bold hover:bg-black hover:text-white">
-            Ouvrir le workshop
-          </a>
-          <a href="#slides" className="border-2 border-black px-4 py-2 font-bold hover:bg-black hover:text-white">
-            Ouvrir les slides
-          </a>
-        </nav>
+    <main className="mx-auto max-w-2xl px-6 py-12 text-[#0b1554]">
+      <header className="border-[3px] border-[#0b1554] bg-[#2340e6] px-8 py-7 text-white">
+        <p className="font-mono text-xs uppercase tracking-[2px] text-[#d9ff3f]">NOVA 2.0 · Workshop</p>
+        <h1 className="mt-1.5 text-4xl font-extrabold">Ma bibliothèque</h1>
+        <p className="mt-3 inline-block bg-[#d9ff3f] px-3 py-1 font-bold text-[#0b1554]">2 / 3 disponibles</p>
+      </header>
 
-        <Section
-          label="DANS LA VRAIE VIE"
-          title="Réagir à une publication"
-          idea="Un clic (event), React retient « j'ai aimé » et le nombre de likes (state)."
-        >
-          <LikeButton />
-          <CodeStepper snippet={SNIPPETS.LikeButton} />
-        </Section>
+      <form className="mt-6 grid grid-cols-[1fr_1fr_auto] gap-3">
+        <input className="w-full border-[3px] border-[#0b1554] px-3.5 py-3 outline-none focus:border-[#2340e6]" placeholder="Titre" />
+        <input className="w-full border-[3px] border-[#0b1554] px-3.5 py-3 outline-none focus:border-[#2340e6]" placeholder="Auteur" />
+        <button type="submit" className="cursor-pointer border-[3px] border-[#0b1554] bg-[#2340e6] px-4 py-2.5 font-bold text-white hover:bg-[#0b1554]">
+          Ajouter le livre
+        </button>
+      </form>
 
-        <Section
-          label="DANS LA VRAIE VIE"
-          title="Incrémenter une quantité"
-          idea="+ et - changent un nombre. Le total se calcule tout seul."
-        >
-          <QuantityPicker />
-          <CodeStepper snippet={SNIPPETS.QuantityPicker} />
-        </Section>
+      <input className="mt-3 w-full border-[3px] border-[#0b1554] px-3.5 py-3 outline-none focus:border-[#2340e6]" placeholder="Rechercher un titre" />
 
-        <Section
-          label="DANS LA VRAIE VIE"
-          title="Lister des éléments"
-          idea="Un tableau de livres devient une liste à l'écran avec .map()."
-        >
-          <BookList />
-          <CodeStepper snippet={SNIPPETS.BookList} />
-        </Section>
+      <ul className="mt-6 flex flex-col gap-3">
+        <li className="flex items-center justify-between gap-4 border-[3px] border-[#0b1554] bg-white px-5 py-4 shadow-[6px_6px_0_#2340e6]">
+          <div>
+            <p className="text-xl font-extrabold">Le Petit Prince</p>
+            <p className="mt-1 text-gray-600">
+              Antoine de Saint-Exupéry
+              <span className="ml-2 bg-[#d9ff3f] px-2 py-0.5 text-xs font-bold text-[#0b1554]">Disponible</span>
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button className="cursor-pointer border-[3px] border-[#0b1554] px-4 py-2.5 font-bold hover:bg-[#0b1554] hover:text-white">Emprunter</button>
+            <button className="cursor-pointer border-[3px] border-[#0b1554] px-4 py-2.5 font-bold hover:border-[#ff6b4a] hover:bg-[#ff6b4a] hover:text-white">Supprimer</button>
+          </div>
+        </li>
 
-        <Section
-          label="PARTIE 1"
-          title="Le state : pourquoi ?"
-          idea="Une variable normale change dans la console, mais l'écran reste à 5."
-        >
-          <NormalStock />
-          <CodeStepper snippet={SNIPPETS.NormalStock} />
-        </Section>
+        <li className="flex items-center justify-between gap-4 border-[3px] border-[#0b1554] bg-white px-5 py-4 shadow-[6px_6px_0_#ff6b4a]">
+          <div>
+            <p className="text-xl font-extrabold">Clean Code</p>
+            <p className="mt-1 text-gray-600">
+              Robert C. Martin
+              <span className="ml-2 bg-[#ff6b4a] px-2 py-0.5 text-xs font-bold text-white">Emprunté</span>
+            </p>
+          </div>
+          <div className="flex gap-2">
+            <button className="cursor-pointer border-[3px] border-[#0b1554] px-4 py-2.5 font-bold hover:bg-[#0b1554] hover:text-white">Rendre</button>
+            <button className="cursor-pointer border-[3px] border-[#0b1554] px-4 py-2.5 font-bold hover:border-[#ff6b4a] hover:bg-[#ff6b4a] hover:text-white">Supprimer</button>
+          </div>
+        </li>
+      </ul>
 
-        <Section
-          label="PARTIE 2"
-          title="useState"
-          idea="Avec le state, React se souvient de la valeur et met l'écran à jour."
-        >
-          <Stock />
-          <CodeStepper snippet={SNIPPETS.Stock} />
-        </Section>
-
-        <Section
-          label="PARTIE 3"
-          title="Le re-render"
-          idea="Quand un state change, React relance la fonction : le nombre aléatoire change à chaque clic."
-        >
-          <RenderDemo />
-          <CodeStepper snippet={SNIPPETS.RenderDemo} />
-        </Section>
-
-        <Section
-          label="PARTIE 4"
-          title="Events : onClick et onChange"
-          idea="On donne une fonction à React. Il l'appelle au clic ou à chaque lettre tapée."
-        >
-          <BorrowButton />
-          <CodeStepper snippet={SNIPPETS.BorrowButton} />
-          <TitleInput />
-          <CodeStepper snippet={SNIPPETS.TitleInput} />
-        </Section>
-
-        <Section
-          label="PARTIE 5"
-          title="Gérer un input avec le state"
-          idea="value + onChange : le state contrôle l'input. Effacer le state vide l'input."
-        >
-          <SearchBox />
-          <CodeStepper snippet={SNIPPETS.SearchBox} />
-        </Section>
-
-        <Section
-          label="PARTIE 6"
-          title="Afficher et modifier une liste"
-          idea=".map() pour afficher, .map() aussi pour modifier un seul livre."
-        >
-          <AvailabilityList />
-          <CodeStepper snippet={SNIPPETS.AvailabilityList} />
-        </Section>
-
-        <Section
-          label="WORKSHOP"
-          title="Books Management System"
-          idea="Tout ensemble : ajouter, emprunter, supprimer et rechercher des livres."
-        >
-          <BooksManager />
-          <CodeStepper snippet={SNIPPETS.WorkshopStep1} label="Voir le code · 1. Le catalogue" />
-          <CodeStepper snippet={SNIPPETS.WorkshopStep2} label="Voir le code · 2. Ajouter un livre" />
-          <CodeStepper snippet={SNIPPETS.WorkshopStep3} label="Voir le code · 3. Emprunter et supprimer" />
-          <CodeStepper snippet={SNIPPETS.BooksManager} label="Voir le code · 4. Rechercher" />
-        </Section>
-      </div>
+      <p className="mt-6 border-[3px] border-dashed border-[#0b1554] p-5 text-center">Aucun livre trouvé.</p>
     </main>
   );
 }
