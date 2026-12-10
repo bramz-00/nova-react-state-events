@@ -1,148 +1,80 @@
-/* Le design du workshop est prêt : on n'écrit que la logique React. */
+@reference "../index.css";
 
+/* Le design du workshop est prêt : chaque classe regroupe des classes Tailwind. */
+
+/* la page */
 .library {
-  --blue: #2340e6;
-  --lime: #d9ff3f;
-  --ink: #0b1554;
-  --red: #ff6b4a;
-  max-width: 720px;
-  margin: 0 auto;
-  padding: 48px 24px;
-  font-family: system-ui, sans-serif;
-  color: var(--ink);
+  @apply mx-auto max-w-2xl px-6 py-12 font-sans text-[#0b1554];
 }
 
 /* en-tête */
 .library-header {
-  background: var(--blue);
-  color: #fff;
-  padding: 28px 32px;
-  border: 3px solid var(--ink);
+  @apply border-[3px] border-[#0b1554] bg-[#2340e6] px-8 py-7 text-white;
 }
 .library-tag {
-  margin: 0;
-  font-family: ui-monospace, Menlo, monospace;
-  font-size: 13px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: var(--lime);
+  @apply font-mono text-xs uppercase tracking-[2px] text-[#d9ff3f];
 }
 .library-title {
-  margin: 6px 0 0;
-  font-size: 40px;
-  font-weight: 800;
+  @apply mt-1.5 text-4xl font-extrabold;
 }
 .library-count {
-  display: inline-block;
-  margin: 12px 0 0;
-  padding: 4px 12px;
-  background: var(--lime);
-  color: var(--ink);
-  font-weight: 700;
+  @apply mt-3 inline-block bg-[#d9ff3f] px-3 py-1 font-bold text-[#0b1554];
 }
 
 /* formulaire et recherche */
 .book-form {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 12px;
-  margin-top: 24px;
+  @apply mt-6 grid grid-cols-[1fr_1fr_auto] gap-3;
 }
 .field {
-  width: 100%;
-  border-radius: 0;
-  padding: 12px 14px;
-  border: 3px solid var(--ink);
-  font-size: 16px;
-  outline: none;
-}
-.field:focus {
-  border-color: var(--blue);
-  box-shadow: 4px 4px 0 var(--lime);
+  @apply w-full border-[3px] border-[#0b1554] px-3.5 py-3 text-base outline-none focus:border-[#2340e6] focus:shadow-[4px_4px_0_#d9ff3f];
 }
 .search {
-  margin-top: 12px;
+  @apply mt-3;
 }
 
 /* boutons */
 .btn {
-  padding: 10px 16px;
-  border-radius: 0;
-  border: 3px solid var(--ink);
-  background: #fff;
-  color: var(--ink);
-  font-weight: 700;
-  cursor: pointer;
-}
-.btn:hover {
-  background: var(--ink);
-  color: #fff;
+  @apply cursor-pointer border-[3px] border-[#0b1554] bg-white px-4 py-2.5 font-bold text-[#0b1554] hover:bg-[#0b1554] hover:text-white;
 }
 .btn-primary {
-  background: var(--blue);
-  color: #fff;
+  @apply bg-[#2340e6] text-white;
 }
-.btn-danger:hover {
-  background: var(--red);
-  border-color: var(--red);
+.btn-danger {
+  @apply hover:border-[#ff6b4a] hover:bg-[#ff6b4a];
 }
 
 /* la liste des livres */
 .book-list {
-  list-style: none;
-  margin: 24px 0 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  @apply mt-6 flex flex-col gap-3;
 }
 .book-card {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 16px;
-  padding: 16px 20px;
-  border: 3px solid var(--ink);
-  background: #fff;
-  box-shadow: 6px 6px 0 var(--blue);
+  @apply flex items-center justify-between gap-4 border-[3px] border-[#0b1554] bg-white px-5 py-4 shadow-[6px_6px_0_#2340e6];
 }
 .book-card.is-borrowed {
-  box-shadow: 6px 6px 0 var(--red);
+  @apply shadow-[6px_6px_0_#ff6b4a];
 }
 .book-title {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 800;
+  @apply text-xl font-extrabold;
 }
 .book-meta {
-  margin: 4px 0 0;
-  color: #444;
+  @apply mt-1 text-gray-600;
 }
 .book-actions {
-  display: flex;
-  gap: 8px;
+  @apply flex gap-2;
 }
 
 /* badges */
 .badge {
-  margin-left: 8px;
-  padding: 2px 8px;
-  font-size: 13px;
-  font-weight: 700;
+  @apply ml-2 px-2 py-0.5 text-xs font-bold;
 }
 .badge-available {
-  background: var(--lime);
-  color: var(--ink);
+  @apply bg-[#d9ff3f] text-[#0b1554];
 }
 .badge-borrowed {
-  background: var(--red);
-  color: #fff;
+  @apply bg-[#ff6b4a] text-white;
 }
 
 /* aucun résultat */
 .empty {
-  margin-top: 24px;
-  padding: 20px;
-  border: 3px dashed var(--ink);
-  text-align: center;
+  @apply mt-6 border-[3px] border-dashed border-[#0b1554] p-5 text-center;
 }

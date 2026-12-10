@@ -27,7 +27,20 @@ Ouvrez l'adresse affichée (en général http://localhost:5173), puis :
 
 ## Le workshop
 
-Le fichier à compléter est `src/workshop/Workshop.jsx`. Tout le style est dans `src/workshop/workshop.css` :
+Le fichier à compléter est `src/workshop/Workshop.jsx`. Le style est prêt dans `src/workshop/workshop.css` :
+chaque classe regroupe des classes **Tailwind** avec `@apply`, donc dans le JSX on écrit juste `className="book-card"`.
+
+Les livres de départ sont dans `src/workshop/books.json` :
+
+```jsx
+import booksData from "./books.json";
+
+const [books, setBooks] = useState(booksData);
+```
+
+Chaque livre : `{ id, title, author, category, price, available }`.
+
+Les classes :
 
 | Classe | Élément |
 |---|---|
@@ -41,7 +54,7 @@ Le fichier à compléter est `src/workshop/Workshop.jsx`. Tout le style est dans
 
 Les étapes :
 
-1. **Le catalogue** : un state `books` (avec `BOOKS` de `src/books/data.js`), un composant `BookCard` et `.map()`
+1. **Le catalogue** : un state `books` (avec `books.json`), un composant `BookCard` et `.map()`
 2. **Ajouter un livre** : deux inputs contrôlés, `onSubmit`, `preventDefault`, `[...books, newBook]`
 3. **Emprunter et supprimer** : `.map()` pour modifier, `.filter()` pour supprimer, des fonctions passées en props
 4. **Rechercher** : un state `search` et une liste calculée `visibleBooks`
