@@ -1,1 +1,57 @@
 @import "tailwindcss";
+
+/* Les classes du design, utilisables partout avec className="..." */
+@layer components {
+  /* ---------- La page ---------- */
+  .page {
+    @apply min-h-screen bg-[#eef0ff] px-6 py-8 text-[#0b1554] lg:px-10;
+  }
+  .layout {
+    @apply mt-8 grid items-start gap-8 lg:grid-cols-[340px_1fr];
+  }
+
+  /* ---------- L'en-tête ---------- */
+  .header {
+    @apply flex flex-wrap items-center justify-between gap-6 border-[3px] border-[#0b1554] bg-[#2340e6] px-8 py-7 text-white;
+  }
+  .stat {
+    @apply flex items-center gap-2 border-[3px] border-[#0b1554] px-4 py-3 text-lg font-extrabold text-[#0b1554];
+  }
+
+  /* ---------- Les blocs de gauche ---------- */
+  .panel {
+    @apply border-[3px] border-[#0b1554] bg-white p-6;
+  }
+  .panel-title {
+    @apply mb-4 flex items-center gap-2 font-mono text-sm font-bold uppercase tracking-[2px];
+  }
+
+  /* ---------- Les champs ---------- */
+  .input {
+    @apply w-full border-[3px] border-[#0b1554] bg-white px-3.5 py-3 outline-none focus:border-[#2340e6];
+  }
+
+  /* ---------- Les boutons ---------- */
+  .btn {
+    @apply flex cursor-pointer items-center justify-center gap-2 border-[3px] border-[#0b1554] px-4 py-2.5 font-bold hover:bg-[#0b1554] hover:text-white;
+  }
+  .btn-primary {
+    @apply bg-[#2340e6] text-white;
+  }
+  .btn-card {
+    @apply flex cursor-pointer items-center justify-center gap-2 px-4 py-2.5 font-bold hover:bg-[#0b1554] hover:text-white;
+  }
+
+  /* ---------- La carte d'un livre ---------- */
+  .card {
+    @apply flex flex-col border-[3px] border-[#0b1554] bg-white shadow-[6px_6px_0_#2340e6];
+  }
+  .card-top {
+    @apply flex items-center justify-between px-5 py-3 font-mono text-xs font-bold uppercase tracking-[2px];
+  }
+
+  /* ---------- Aucun résultat ---------- */
+  .empty {
+    @apply border-[3px] border-dashed border-[#0b1554] bg-white p-10 text-center text-lg;
+  }
+}
